@@ -9,3 +9,4 @@ Ce dépôt regroupe les rapports de TP du cours. Chaque TP est dans son propre d
 |----|-------|---------|
 | 1 | SSH : serveur, clés, tunnels (HTTP, MariaDB) | [tp-ssh/Rapport_TP_SSH.md](tp-ssh/Rapport_TP_SSH.md) |
 | 2 | RDP : Windows, Remmina, VirtualBox (VRDE) | [tp-rdp/Rapport_TP_RDP.md](tp-rdp/Rapport_TP_RDP.md) |
+| 3 | noVNC : accès au bureau par navigateur | [tp-novnc/Rapport_TP_noVNC.md](tp-novnc/Rapport_TP_noVNC.md) |
