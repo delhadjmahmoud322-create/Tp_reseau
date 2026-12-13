@@ -11,3 +11,4 @@ Ce dépôt regroupe les rapports de TP du cours. Chaque TP est dans son propre d
 | 2 | RDP : Windows, Remmina, VirtualBox (VRDE) | [tp-rdp/Rapport_TP_RDP.md](tp-rdp/Rapport_TP_RDP.md) |
 | 3 | noVNC : accès au bureau par navigateur | [tp-novnc/Rapport_TP_noVNC.md](tp-novnc/Rapport_TP_noVNC.md) |
 | 4 | Kea DHCP : serveur, réservation par MAC, backend MariaDB, API REST | [tp-kea-dhcp/Rapport_TP_Kea_DHCP.md](tp-kea-dhcp/Rapport_TP_Kea_DHCP.md) |
+| 5 | DNS BIND9 : cache, zones directe et inverse, Kea, secondaire, TSIG | [tp-dns-bind/Rapport_TP_DNS_BIND.md](tp-dns-bind/Rapport_TP_DNS_BIND.md) |
