@@ -112,7 +112,7 @@ Le navigateur du client accède à la page d'accueil d'Apache sur http://localho
 
 Un compte de test est créé sur le serveur :
 
-sudo mariadb -e "CREATE USER 'tp'@'localhost' IDENTIFIED BY 'tp1234'; GRANT ALL ON \*.\* TO 'tp'@'localhost'; FLUSH PRIVILEGES;"
+sudo mariadb -e "CREATE USER 'tp'@'localhost' IDENTIFIED BY '********'; GRANT ALL ON \*.\* TO 'tp'@'localhost'; FLUSH PRIVILEGES;"
 
 Tunnel depuis le client (port local 3307) :
 
@@ -121,7 +121,7 @@ ssh -L 3307:127.0.0.1:3306 mahmoud-talibe@192.168.1.90
 Requête depuis le client WSL, à travers le tunnel :
 
 sudo apt install -y mariadb-client  
-mysql -h 127.0.0.1 -P 3307 -u tp -ptp1234 -e "SHOW DATABASES;"
+mysql -h 127.0.0.1 -P 3307 -u tp -p******** -e "SHOW DATABASES;"
 
 La liste des bases du serveur s'affiche. Après le test, le compte temporaire est supprimé :
 

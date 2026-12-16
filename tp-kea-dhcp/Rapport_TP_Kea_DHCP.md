@@ -376,7 +376,7 @@ sudo mariadb
 
 ```sql
 CREATE DATABASE kea;
-CREATE USER 'kea'@'localhost' IDENTIFIED BY 'passer';
+CREATE USER 'kea'@'localhost' IDENTIFIED BY '********';
 GRANT ALL PRIVILEGES ON kea.* TO 'kea'@'localhost';
 FLUSH PRIVILEGES;
 EXIT;
@@ -387,7 +387,7 @@ Un utilisateur dédié, avec des droits limités à la base `kea`, évite de don
 ### 9.3 Création des tables
 
 ```bash
-sudo kea-admin db-init mysql -u kea -p passer -n kea
+sudo kea-admin db-init mysql -u kea -p ******** -n kea
 ```
 
 `kea-admin` exécute le script de création du schéma officiel de Kea (tables `lease4`, `lease6`, `hosts`, `schema_version`, etc.).
@@ -401,7 +401,7 @@ Le bloc `lease-database` de type `memfile` est remplacé par :
   "type": "mysql",
   "name": "kea",
   "user": "kea",
-  "password": "passer",
+  "password": "********",
   "host": "127.0.0.1",
   "port": 3306
 }
@@ -414,7 +414,7 @@ Puis : `sudo kea-dhcp4 -t /etc/kea/kea-dhcp4.conf` et `sudo systemctl restart ke
 Après une nouvelle demande du client, on interroge la table `lease4` :
 
 ```bash
-mariadb -u kea -ppasser -h 127.0.0.1 -e "USE kea; SELECT INET_NTOA(address) AS ip, HEX(hwaddr) AS mac, hostname, expire FROM lease4;"
+mariadb -u kea -p******** -h 127.0.0.1 -e "USE kea; SELECT INET_NTOA(address) AS ip, HEX(hwaddr) AS mac, hostname, expire FROM lease4;"
 ```
 
 ```text
@@ -430,7 +430,7 @@ Kea stocke l'adresse IP sous forme d'entier et la MAC en binaire : `INET_NTOA()`
 Le schéma créé par `kea-admin db-init` est bien en place. `SHOW TABLES FROM kea;` liste de nombreuses tables : celles de la configuration (`dhcp4_*`, `dhcp6_*`), les réservations (`hosts`, `ipv6_reservations`) et, plus loin dans la liste, les tables de baux comme `lease4`, interrogée ci-dessus.
 
 ```bash
-mariadb -u kea -ppasser -h 127.0.0.1 -e "SHOW TABLES FROM kea;"
+mariadb -u kea -p******** -h 127.0.0.1 -e "SHOW TABLES FROM kea;"
 ```
 
 ![Figure 9](kea-figure09.jpg)
@@ -508,7 +508,7 @@ sudo aa-complain /usr/sbin/kea-ctrl-agent
 La configuration du cours n'utilise pas d'authentification et l'agent n'écoute qu'en local : on a donc seulement donné une valeur à ce fichier pour lever la condition.
 
 ```bash
-echo "passer" | sudo tee /etc/kea/kea-api-password > /dev/null
+echo "********" | sudo tee /etc/kea/kea-api-password > /dev/null
 sudo chown root:_kea /etc/kea/kea-api-password
 sudo chmod 640 /etc/kea/kea-api-password
 sudo systemctl restart kea-ctrl-agent
@@ -624,7 +624,7 @@ Un fichier collé dans un terminal SSH peut être déformé (indentation, caract
 | Sous-réseau | `192.168.10.0/24` | `192.168.50.0/24` | adaptation au réseau privé hôte de la maquette |
 | Réservation | `08:00:27:aa:bb:cc` → `.10.50` | `08:00:27:8c:a7:6c` → `.50.50` | MAC réelle du clone |
 | Serveur de bases | `mysql-server` 8.0 | MariaDB 11.8.3 | déjà installé (TP SSH), compatible avec le backend `mysql` de Kea |
-| Identifiants de la base | `kea` / `Passer123` / `localhost` | `kea` / `passer` / `127.0.0.1` | simple choix de TP |
+| Identifiants de la base | `kea` / `********` / `localhost` | `kea` / `********` / `127.0.0.1` | simple choix de TP |
 | `control-socket` et hook `lease_cmds` | absents de l'exemple | ajoutés | indispensables pour `lease4-get-all` |
 | `kea-api-password` | non évoqué | fichier rempli | condition imposée par le service Ubuntu |
 | AppArmor | non évoqué | profil `kea-ctrl-agent` en mode complain | le profil bloquait la lecture de `/etc/kea` |
@@ -632,7 +632,7 @@ Un fichier collé dans un terminal SSH peut être déformé (indentation, caract
 ## 14. Sécurité
 
 - L'API REST écoute uniquement sur `127.0.0.1:8000` et **sans authentification** : acceptable pour un TP en local, pas pour un serveur réel. En production, on active l'authentification de l'agent (le fichier `kea-api-password` est prévu pour cela), on passe en HTTPS et on filtre les accès.
-- Le mot de passe de la base apparaît en clair dans `kea-dhcp4.conf` : le fichier doit rester lisible seulement par `root` et par l'utilisateur `_kea`. Les mots de passe du TP (`passer`) sont trop faibles pour autre chose qu'une maquette.
+- Le mot de passe de la base apparaît en clair dans `kea-dhcp4.conf` : le fichier doit rester lisible seulement par `root` et par l'utilisateur `_kea`. Les mots de passe du TP sont trop faibles pour autre chose qu'une maquette.
 - Passer AppArmor en mode « complain » désactive la protection du profil. En production, on préférerait corriger le profil (autoriser les capacités nécessaires) plutôt que de le relâcher.
 - Un serveur DHCP « pirate » sur le même réseau peut distribuer de fausses passerelles ou de faux DNS : c'est pourquoi un seul serveur DHCP doit répondre sur un réseau donné (voir 12.1).
 
@@ -666,7 +666,7 @@ Le TP a permis de déployer un serveur DHCP Kea complet. Il distribue des adress
       "type": "mysql",
       "name": "kea",
       "user": "kea",
-      "password": "passer",
+      "password": "********",
       "host": "127.0.0.1",
       "port": 3306
     },
@@ -739,7 +739,7 @@ sudo systemctl restart kea-dhcp4-server          # redémarrer Kea
 sudo journalctl -u kea-dhcp4-server -f           # suivre le journal
 sudo ss -ulnp | grep ':67 '                      # qui écoute sur le port DHCP ?
 sudo dhclient -r enp0s3 ; sudo dhclient -v enp0s3   # (client) libérer puis redemander
-mariadb -u kea -ppasser -h 127.0.0.1 -e "SELECT INET_NTOA(address), HEX(hwaddr), hostname, expire FROM kea.lease4;"
+mariadb -u kea -p******** -h 127.0.0.1 -e "SELECT INET_NTOA(address), HEX(hwaddr), hostname, expire FROM kea.lease4;"
 curl -s -X POST -H "Content-Type: application/json" \
   -d '{"command":"lease4-get-all","service":["dhcp4"]}' http://127.0.0.1:8000/ | python3 -m json.tool
 ```

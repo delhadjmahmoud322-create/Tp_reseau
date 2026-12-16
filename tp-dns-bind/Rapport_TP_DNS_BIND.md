@@ -1236,7 +1236,7 @@ Voir 11.3 : la règle `53 ALLOW IN Anywhere`, héritée d'un TP précédent, ann
 
 ## 15. Sécurité
 
-- **Les mots de passe du TP** (`passer`) sont trop faibles pour autre chose qu'une maquette.
+- **Les mots de passe du TP** sont trop faibles pour autre chose qu'une maquette.
 - **Le secret TSIG** n'apparaît pas dans ce rapport (remplacé par `********`) : une clé publiée est une clé à changer. Le fichier est en `640 root:bind`. Une clé se **renouvelle** régulièrement (nouvelle clé, mise à jour des deux serveurs, retrait de l'ancienne).
 - **Cacher la version** (`version "none"`) ne protège pas à elle seule : c'est de la discrétion, pas de la sécurité. Le vrai remède reste la mise à jour de BIND.
 - **Récursivité limitée au LAN** (`allow-recursion { lan; }`) : un résolveur ouvert sert à des attaques par amplification.
