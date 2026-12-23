@@ -1,0 +1,31 @@
+$TTL 3600
+$ORIGIN moud.lab.
+@       IN  SOA ns1.moud.lab. admin.moud.lab. (
+                2026121302  ; serial (AAAAMMJJNN)
+                3600        ; refresh
+                900         ; retry
+                604800      ; expire
+                86400 )     ; minimum
+
+; --- Serveurs de noms ---
+@       IN  NS  ns1.moud.lab.
+@       IN  NS  ns2.moud.lab.
+
+; --- Machines (A) ---
+ns1     IN  A   192.168.50.10
+ns2     IN  A   192.168.50.11
+dhcp    IN  A   192.168.50.254
+srv-web IN  A   192.168.50.20
+client1 IN  A   192.168.50.11
+mail    IN  A   192.168.50.20
+
+; --- Alias (CNAME) ---
+ssh     IN  CNAME srv-web.moud.lab.
+novnc   IN  CNAME srv-web.moud.lab.
+
+; --- Courrier et texte ---
+@       IN  MX  10 mail.moud.lab.
+@       IN  TXT "v=spf1 mx -all"
+@       IN  TXT "TP DNS - moud.lab - L3 GLSI ESP/UCAD"
+
+www     IN  A   192.168.50.20

@@ -1,0 +1,44 @@
+include "/etc/bind/transfer.key";
+zone "moud.sn" {
+type master;
+file "/etc/bind/db.moud.sn";
+};
+
+zone "ucad.sn" {
+    type master;
+    file "/etc/bind/db.ucad.sn";
+};
+
+zone "esp.sn" {
+    type master;
+    file "/etc/bind/db.esp.sn";
+};
+
+
+
+zone "glsi.local" {
+   type master;
+   file "/etc/bind/zones/db.glsi";
+};
+
+
+zone "1.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/zones/db.inv";
+};
+
+zone "moud.lab" {
+    type primary;
+    allow-transfer { key moud-transfer-key; };
+    also-notify { 192.168.50.11; };
+    notify yes;
+    file "/etc/bind/zones/db.moud";
+};
+
+zone "50.168.192.in-addr.arpa" {
+    type primary;
+    allow-transfer { key moud-transfer-key; };
+    also-notify { 192.168.50.11; };
+    notify yes;
+    file "/etc/bind/zones/db.moud.inv";
+};

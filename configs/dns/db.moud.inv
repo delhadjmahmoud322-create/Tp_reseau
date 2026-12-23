@@ -1,0 +1,17 @@
+$TTL 3600
+@       IN  SOA ns1.moud.lab. admin.moud.lab. (
+                2026121301  ; serial (AAAAMMJJNN)
+                3600        ; refresh
+                900         ; retry
+                604800      ; expire
+                86400 )     ; minimum
+
+; --- Serveurs de noms ---
+@       IN  NS  ns1.moud.lab.
+@       IN  NS  ns2.moud.lab.
+
+; --- Enregistrements PTR (dernier octet de l'adresse) ---
+10      IN  PTR ns1.moud.lab.
+11      IN  PTR ns2.moud.lab.
+20      IN  PTR srv-web.moud.lab.
+254     IN  PTR dhcp.moud.lab.

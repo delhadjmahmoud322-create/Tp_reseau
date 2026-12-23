@@ -1,0 +1,37 @@
+acl "lan" {
+    127.0.0.1;
+    192.168.1.0/24;
+    192.168.50.0/24;
+};
+
+options {
+    version "none";
+    allow-transfer { none; };
+    notify-source 192.168.50.10;
+    directory "/var/cache/bind";
+
+    listen-on { 127.0.0.1; 192.168.1.56; 192.168.50.10; 192.168.50.254; };
+
+    recursion yes;
+    allow-query     { lan; };
+    allow-recursion { lan; };
+
+    forwarders { 8.8.8.8; 1.1.1.1; };
+
+    dnssec-validation auto;
+};
+
+logging {
+    channel named_file {
+        file "/var/log/named/named.log" versions 3 size 5m;
+        severity info;
+        print-time yes;
+        print-severity yes;
+        print-category yes;
+    };
+    category default  { named_file; default_syslog; };
+    category queries  { named_file; };
+    category xfer-out { named_file; };
+    category notify   { named_file; };
+    category security { named_file; };
+};

@@ -1,0 +1,13 @@
+[Unit]
+Description=Session TigerVNC :2
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/tigervncserver :2 -fg -localhost yes -geometry 1280x720 -depth 24 -xstartup %h/.vnc/xstartup
+ExecStop=/usr/bin/tigervncserver -kill :2
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
