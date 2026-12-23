@@ -13,3 +13,4 @@ Ce dépôt regroupe les rapports de TP du cours. Chaque TP est dans son propre d
 | 4 | noVNC : accès au bureau par navigateur | [tp-novnc/Rapport_TP_noVNC.md](tp-novnc/Rapport_TP_noVNC.md) |
 | 5 | Kea DHCP : serveur, réservation par MAC, backend MariaDB, API REST | [tp-kea-dhcp/Rapport_TP_Kea_DHCP.md](tp-kea-dhcp/Rapport_TP_Kea_DHCP.md) |
 | 6 | DNS BIND9 : cache, zones directe et inverse, Kea, secondaire, TSIG | [tp-dns-bind/Rapport_TP_DNS_BIND.md](tp-dns-bind/Rapport_TP_DNS_BIND.md) |
+| 7 | SMB/CIFS et Samba : partage Windows ↔ Linux, permissions, durcissement | [tp-smb/Rapport_TP_SMB_Samba.md](tp-smb/Rapport_TP_SMB_Samba.md) |
